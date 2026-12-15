@@ -987,6 +987,12 @@ var CONFIG = {
   });
 })();
 
+// pixel da Meta (1060225501618844, carregado pelo GTM): espera o fbq e dispara
+function px(ev,dados){
+  var n=0;(function tenta(){ if(window.fbq){ window.fbq("track",ev,dados); } else if(n++<40){ setTimeout(tenta,250); } })();
+}
+px("ViewContent",{content_name:"Motor de Reels",content_ids:["211005-HFPhDa"],content_type:"product",value:297,currency:"BRL"});
+
 // checkout: evento no dataLayer + query string preservada
 (function(){
   window.dataLayer=window.dataLayer||[];
@@ -995,6 +1001,7 @@ var CONFIG = {
       ev.preventDefault();
       var foi=false;
       function go(){ if(foi) return; foi=true; if(CONFIG.checkout) location.href=CONFIG.checkout+(CONFIG.checkout.indexOf("?")>-1?"&":"?")+location.search.replace(/^\?/,""); }
+      px("InitiateCheckout",{content_name:"Motor de Reels",content_ids:["211005-HFPhDa"],content_type:"product",value:297,currency:"BRL",num_items:1});
       window.dataLayer.push({event:"checkout_clique",produto:CONFIG.produto,valor:CONFIG.valor,pagina:location.pathname,eventCallback:go,eventTimeout:1200});
       setTimeout(go,1500);
     });
